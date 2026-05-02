@@ -3,14 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FORGE — Train Beyond Limits</title>
+<title>RADO GYM — Sofia's Hardcore Bodybuilding Club</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #080808;
     --surface: #101010;
     --surface2: #161616;
-    --accent: #d4ff00;
+    --accent: #e63000;
+    --accent2: #ff6b3d;
     --text: #f0ece4;
     --muted: #4a4a4a;
     --border: #1e1e1e;
@@ -18,80 +19,41 @@
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; cursor: none; }
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 300;
-    overflow-x: hidden;
-    cursor: none;
-  }
-
-  .cursor {
-    position: fixed; width: 10px; height: 10px;
-    background: var(--accent); border-radius: 50%;
-    pointer-events: none; z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: width .2s, height .2s;
-    mix-blend-mode: difference;
-  }
+  .cursor { position: fixed; width: 10px; height: 10px; background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: width .2s, height .2s; mix-blend-mode: difference; }
   .cursor.expand { width: 44px; height: 44px; }
 
-  body::after {
-    content: '';
-    position: fixed; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
-    pointer-events: none; z-index: 9997; opacity: .35;
-  }
+  body::after { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9997; opacity: .35; }
+
+  /* LANGUAGE SWITCHER */
+  .lang-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 300; display: flex; justify-content: flex-end; padding: 8px 56px; background: rgba(8,8,8,.95); border-bottom: 1px solid var(--border); }
+  .lang-btn { background: none; border: 1px solid var(--border); color: var(--muted); padding: 4px 14px; font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; cursor: none; transition: border-color .2s, color .2s; font-family: 'DM Sans', sans-serif; }
+  .lang-btn:first-child { border-right: none; }
+  .lang-btn.active { border-color: var(--accent); color: var(--accent); }
+  .lang-btn:hover { color: var(--text); border-color: #444; }
 
   /* NAV */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 28px 56px;
-    background: linear-gradient(to bottom, rgba(8,8,8,.98) 0%, transparent 100%);
-  }
-  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: .1em; color: var(--text); text-decoration: none; }
+  nav { position: fixed; top: 33px; left: 0; right: 0; z-index: 200; display: flex; align-items: center; justify-content: space-between; padding: 20px 56px; background: linear-gradient(to bottom, rgba(8,8,8,.98) 0%, transparent 100%); }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: .1em; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 10px; }
   .logo span { color: var(--accent); }
+  .logo-sub { font-size: .55rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1; }
   .nav-links { display: flex; gap: 44px; list-style: none; }
   .nav-links a { color: var(--muted); text-decoration: none; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; transition: color .2s; }
   .nav-links a:hover { color: var(--text); }
-  .nav-cta { background: var(--accent); color: #000; padding: 11px 26px; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; text-decoration: none; transition: background .2s, transform .15s; }
-  .nav-cta:hover { background: #fff; transform: translateY(-1px); }
+  .nav-cta { background: var(--accent); color: #fff; padding: 11px 26px; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; text-decoration: none; transition: background .2s, transform .15s; }
+  .nav-cta:hover { background: var(--accent2); transform: translateY(-1px); }
 
   /* HERO */
-  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
-
-  .hero-left {
-    display: flex; flex-direction: column; justify-content: flex-end;
-    padding: 0 56px 80px; position: relative; z-index: 10;
-  }
-
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; padding-top: 33px; }
+  .hero-left { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 56px 80px; position: relative; z-index: 10; }
   .hero-image-panel { position: relative; overflow: hidden; }
-  .hero-image-panel img {
-    width: 100%; height: 100%; object-fit: cover; object-position: center top;
-    display: block; filter: contrast(1.1) brightness(.75);
-    transition: transform 8s ease;
-  }
+  .hero-image-panel img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; filter: contrast(1.15) brightness(.7); transition: transform 8s ease; }
   .hero-image-panel:hover img { transform: scale(1.04); }
-  .hero-image-panel::before {
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(to right, var(--bg) 0%, transparent 40%);
-    z-index: 2;
-  }
-  .hero-image-panel::after {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    background: var(--accent); z-index: 3;
-  }
+  .hero-image-panel::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, var(--bg) 0%, transparent 40%); z-index: 2; }
+  .hero-image-panel::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); z-index: 3; }
 
-  .hero-img-badge {
-    position: absolute; bottom: 40px; right: 40px; z-index: 4;
-    background: rgba(8,8,8,.85); border: 1px solid var(--border);
-    backdrop-filter: blur(12px); padding: 18px 24px;
-    display: flex; align-items: center; gap: 14px;
-    animation: fadeUp .8s .6s ease both;
-  }
+  .hero-img-badge { position: absolute; bottom: 40px; right: 40px; z-index: 4; background: rgba(8,8,8,.88); border: 1px solid var(--border); backdrop-filter: blur(12px); padding: 18px 24px; display: flex; align-items: center; gap: 14px; animation: fadeUp .8s .6s ease both; }
   .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; animation: blink 1.6s ease-in-out infinite; }
   @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
   .badge-text { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: #888; }
@@ -99,22 +61,18 @@
 
   .hero-tag { display: inline-flex; align-items: center; gap: 10px; font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-bottom: 28px; animation: fadeUp .8s ease both; }
   .hero-tag::before { content:''; display:block; width:28px; height:1px; background:var(--accent); }
-
   .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(64px, 8.5vw, 128px); line-height: .9; letter-spacing: -.01em; animation: fadeUp .8s .1s ease both; }
-  .hero-title .outline { -webkit-text-stroke: 1px rgba(240,236,228,.5); color: transparent; }
+  .hero-title .outline { -webkit-text-stroke: 1px rgba(240,236,228,.4); color: transparent; }
   .hero-title .accent-word { color: var(--accent); }
-
-  .hero-sub { margin-top: 28px; max-width: 360px; font-size: .95rem; line-height: 1.75; color: #666; animation: fadeUp .8s .2s ease both; }
-
+  .hero-sub { margin-top: 28px; max-width: 380px; font-size: .95rem; line-height: 1.75; color: #666; animation: fadeUp .8s .2s ease both; }
   .hero-actions { margin-top: 44px; display: flex; gap: 20px; align-items: center; animation: fadeUp .8s .3s ease both; }
-  .btn-primary { background: var(--accent); color: #000; padding: 16px 40px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; text-decoration: none; display: inline-block; transition: transform .2s, box-shadow .2s; }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(212,255,0,.28); }
+  .btn-primary { background: var(--accent); color: #fff; padding: 16px 40px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; text-decoration: none; display: inline-block; transition: transform .2s, box-shadow .2s; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(230,48,0,.3); }
   .btn-ghost { color: var(--text); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; display: flex; align-items: center; gap: 8px; opacity: .5; transition: opacity .2s; }
   .btn-ghost:hover { opacity: 1; }
   .btn-ghost::after { content: '→'; font-size: 1rem; }
-
   .hero-stats { display: flex; gap: 44px; margin-top: 60px; padding-top: 44px; border-top: 1px solid var(--border); animation: fadeUp .8s .4s ease both; }
-  .stat-num { font-family:'Bebas Neue',sans-serif; font-size:2.6rem; line-height:1; }
+  .stat-num { font-family:'Bebas Neue',sans-serif; font-size:2.6rem; line-height:1; color: var(--text); }
   .stat-label { font-size:.65rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-top:4px; }
 
   @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
@@ -126,19 +84,19 @@
   .marquee-item .dot { width:5px;height:5px;background:var(--accent);border-radius:50%;flex-shrink:0; }
   @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
 
-  /* PROGRAMS */
-  .programs { padding: 120px 56px; }
+  /* SECTIONS */
   .section-tag { font-size:.68rem;letter-spacing:.2em;text-transform:uppercase; color:var(--accent);margin-bottom:16px; display:flex;align-items:center;gap:10px; }
   .section-tag::before{content:'';display:block;width:22px;height:1px;background:var(--accent);}
   .section-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(44px,5.5vw,76px);line-height:.92; }
   .section-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:60px; }
 
+  /* PROGRAMS */
+  .programs { padding: 120px 56px; }
   .programs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
-
   .program-card { background:var(--surface); border:1px solid var(--border); overflow:hidden; position:relative; cursor:none; transition:background .3s; }
   .program-card:hover { background:var(--surface2); }
-  .program-img { width:100%; height:220px; object-fit:cover; display:block; filter:brightness(.6) contrast(1.1); transition:transform .6s ease, filter .4s; }
-  .program-card:hover .program-img { transform:scale(1.05); filter:brightness(.75) contrast(1.1); }
+  .program-img { width:100%; height:220px; object-fit:cover; display:block; filter:brightness(.55) contrast(1.15) saturate(.85); transition:transform .6s ease, filter .4s; }
+  .program-card:hover .program-img { transform:scale(1.05); filter:brightness(.72) contrast(1.1); }
   .program-card::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--accent); transition:width .4s ease; }
   .program-card:hover::after { width:100%; }
   .program-body { padding:36px 32px 40px; }
@@ -146,39 +104,55 @@
   .program-card:hover .program-number { color:var(--accent); }
   .program-name { font-family:'Bebas Neue',sans-serif; font-size:1.7rem; letter-spacing:.05em; margin-bottom:12px; }
   .program-desc { font-size:.85rem; line-height:1.7; color:#555; margin-bottom:28px; }
-  .program-meta { display:flex; gap:10px; }
+  .program-meta { display:flex; gap:10px; flex-wrap:wrap; }
   .meta-tag { font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); border:1px solid var(--border); padding:4px 10px; }
 
-  /* SPLIT METHOD */
+  /* SPLIT */
   .split-section { display: grid; grid-template-columns: 1fr 1fr; min-height: 600px; border-top: 1px solid var(--border); }
   .split-image { position: relative; overflow: hidden; }
-  .split-image img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(.55) contrast(1.15) saturate(.9); transition: transform 8s ease; display: block; }
+  .split-image img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(.5) contrast(1.2) saturate(.8); transition: transform 8s ease; display: block; }
   .split-section:hover .split-image img { transform: scale(1.03); }
-  .split-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(212,255,0,.08) 0%, transparent 60%); z-index: 1; }
+  .split-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(230,48,0,.1) 0%, transparent 60%); z-index: 1; }
   .split-image::before { content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 1px; background: var(--border); z-index: 2; }
-  .split-image-label { position: absolute; bottom: 40px; left: 40px; z-index: 3; font-family: 'Bebas Neue', sans-serif; font-size: 6rem; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(212,255,0,.35); pointer-events: none; }
+  .split-image-label { position: absolute; bottom: 40px; left: 40px; z-index: 3; font-family: 'Bebas Neue', sans-serif; font-size: 6rem; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(230,48,0,.4); pointer-events: none; }
   .split-content { padding: 80px 64px; display: flex; flex-direction: column; justify-content: center; background: var(--surface); }
   .feature-list { display:flex; flex-direction:column; gap:0; margin-top:48px; }
   .feature-item { padding: 28px 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 36px 1fr; gap: 20px; align-items: start; }
   .feature-item:first-child { border-top: 1px solid var(--border); }
   .feature-icon { width:36px;height:36px; border:1px solid var(--border); display:flex;align-items:center;justify-content:center; font-size:1rem; flex-shrink:0; transition:border-color .2s, background .2s; }
-  .feature-item:hover .feature-icon { border-color:var(--accent); background:rgba(212,255,0,.06); }
+  .feature-item:hover .feature-icon { border-color:var(--accent); background:rgba(230,48,0,.06); }
   .feature-name { font-family:'Bebas Neue',sans-serif; font-size:1.35rem; letter-spacing:.05em; margin-bottom:6px; }
   .feature-desc { font-size:.83rem; line-height:1.65; color:#555; }
 
-  /* TESTIMONIALS */
-  .testimonials { padding: 100px 56px; background: var(--bg); border-top: 1px solid var(--border); }
-  .testimonials-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; margin-top: 64px; }
-  .testimonial-card { position: relative; overflow: hidden; height: 420px; cursor: none; }
-  .testimonial-card img { width:100%; height:100%; object-fit:cover; display:block; filter: brightness(.45) contrast(1.1) saturate(.7); transition: transform .6s ease, filter .4s; }
-  .testimonial-card:hover img { transform:scale(1.06); filter:brightness(.6) contrast(1.1) saturate(.8); }
-  .testimonial-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,8,.95) 0%, transparent 55%); z-index: 1; }
-  .testimonial-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 32px 28px; z-index: 2; }
-  .t-quote { font-size: .88rem; line-height: 1.65; color: #bbb; margin-bottom: 20px; font-style: italic; }
-  .t-name { font-family:'Bebas Neue',sans-serif; font-size:1.1rem; letter-spacing:.06em; color:var(--text); }
-  .t-sub { font-size:.65rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-top:2px; }
-  .t-accent-bar { width: 28px; height: 2px; background: var(--accent); margin-bottom: 16px; transition: width .4s; }
-  .testimonial-card:hover .t-accent-bar { width: 52px; }
+  /* LOCATIONS */
+  .locations { padding: 120px 56px; border-top: 1px solid var(--border); }
+  .locations-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 64px; }
+  .location-card { background: var(--surface); border: 1px solid var(--border); overflow: hidden; position: relative; }
+  .location-card img { width: 100%; height: 260px; object-fit: cover; filter: brightness(.5) contrast(1.1) saturate(.7); transition: transform .6s, filter .4s; display: block; }
+  .location-card:hover img { transform: scale(1.04); filter: brightness(.65); }
+  .location-body { padding: 36px 32px; }
+  .location-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: .05em; margin-bottom: 16px; }
+  .location-detail { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; font-size: .85rem; color: #666; line-height: 1.5; }
+  .location-detail .icon { color: var(--accent); font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+  .location-hours { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .hours-row { display: flex; justify-content: space-between; font-size: .78rem; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.03); }
+  .hours-day { color: var(--muted); letter-spacing: .08em; text-transform: uppercase; font-size: .68rem; }
+  .hours-time { color: var(--text); }
+
+  /* REVIEWS */
+  .reviews { padding: 100px 56px; background: var(--bg); border-top: 1px solid var(--border); }
+  .reviews-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; margin-top: 64px; }
+  .review-card { position: relative; overflow: hidden; height: 400px; cursor: none; }
+  .review-card img { width:100%; height:100%; object-fit:cover; display:block; filter: brightness(.4) contrast(1.1) saturate(.6); transition: transform .6s ease, filter .4s; }
+  .review-card:hover img { transform:scale(1.06); filter:brightness(.55); }
+  .review-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,8,.97) 0%, transparent 55%); z-index: 1; }
+  .review-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 32px 28px; z-index: 2; }
+  .review-stars { color: var(--accent); font-size: .9rem; margin-bottom: 10px; letter-spacing: 2px; }
+  .review-quote { font-size: .88rem; line-height: 1.65; color: #bbb; margin-bottom: 20px; font-style: italic; }
+  .review-name { font-family:'Bebas Neue',sans-serif; font-size:1.1rem; letter-spacing:.06em; color:var(--text); }
+  .review-sub { font-size:.65rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-top:2px; }
+  .r-accent-bar { width: 28px; height: 2px; background: var(--accent); margin-bottom: 16px; transition: width .4s; }
+  .review-card:hover .r-accent-bar { width: 52px; }
 
   /* PRICING */
   .pricing { padding:120px 56px; border-top:1px solid var(--border); }
@@ -186,34 +160,45 @@
   .price-card { background:var(--surface); border:1px solid var(--border); padding:44px 36px; position:relative; transition:transform .3s; }
   .price-card.featured { background:var(--accent); border-color:var(--accent); transform:translateY(-16px); }
   .price-card:hover:not(.featured) { transform:translateY(-4px); }
-  .price-card.featured * { color:#000 !important; }
+  .price-card.featured * { color:#fff !important; }
   .price-badge { display:inline-block; font-size:.62rem; letter-spacing:.15em; text-transform:uppercase; padding:4px 12px; border:1px solid currentColor; margin-bottom:28px; color:var(--muted); }
-  .price-card.featured .price-badge { color:#000; border-color:#000; }
+  .price-card.featured .price-badge { color:#fff; border-color:rgba(255,255,255,.5); }
   .price-name { font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:.05em; margin-bottom:8px; }
-  .price-amount { font-family:'Bebas Neue',sans-serif; font-size:3.8rem; line-height:1; color:var(--text); margin-bottom:4px; }
+  .price-amount { font-family:'Bebas Neue',sans-serif; font-size:3.8rem; line-height:1; color:var(--text); margin-bottom:2px; }
+  .price-bgn { font-size:.8rem; color:var(--muted); margin-bottom:4px; letter-spacing:.05em; }
   .price-period { font-size:.72rem; color:var(--muted); margin-bottom:36px; }
   .price-features { list-style:none; display:flex; flex-direction:column; gap:12px; margin-bottom:36px; }
   .price-features li { font-size:.85rem; color:#666; display:flex; gap:10px; align-items:center; }
   .price-features li::before { content:'→'; color:var(--accent); font-size:.72rem; }
-  .price-card.featured .price-features li::before { color:#000; }
-  .price-card.featured .price-features li { color:#333; }
+  .price-card.featured .price-features li::before { color:#fff; }
+  .price-card.featured .price-features li { color:rgba(255,255,255,.8); }
   .price-btn { display:block; text-align:center; padding:13px; border:1px solid currentColor; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; text-decoration:none; color:var(--text); transition:background .2s, color .2s; }
   .price-btn:hover { background:var(--text); color:var(--bg); }
-  .price-card.featured .price-btn { background:#000; color:var(--accent); border-color:#000; }
-  .price-card.featured .price-btn:hover { background:#1a1a1a; }
+  .price-card.featured .price-btn { background:#fff; color:var(--accent); border-color:#fff; }
+  .price-card.featured .price-btn:hover { background:rgba(255,255,255,.9); }
 
-  /* CTA BANNER */
+  /* CTA */
   .cta-banner { position: relative; overflow: hidden; min-height: 480px; display: flex; align-items: center; justify-content: center; }
-  .cta-banner-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.3) contrast(1.2) saturate(.6); z-index: 0; }
-  .cta-banner::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(212,255,0,.12), transparent 60%); z-index: 1; }
+  .cta-banner-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.28) contrast(1.2) saturate(.5); z-index: 0; }
+  .cta-banner::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(230,48,0,.15), transparent 60%); z-index: 1; }
   .cta-banner-content { position: relative; z-index: 2; text-align: center; padding: 0 48px; }
-  .cta-banner h2 { font-family:'Bebas Neue',sans-serif; font-size:clamp(52px,8vw,110px); color:var(--text); line-height:.92; margin-bottom:40px; }
+  .cta-banner h2 { font-family:'Bebas Neue',sans-serif; font-size:clamp(52px,8vw,110px); color:var(--text); line-height:.92; margin-bottom:16px; }
   .cta-banner h2 span { color:var(--accent); }
+  .cta-sub { font-size:.85rem; color:#666; margin-bottom:40px; letter-spacing:.05em; }
   .cta-banner .btn-primary { font-size:.82rem; padding:18px 52px; }
 
+  /* CONTACT BAR */
+  .contact-bar { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 28px 56px; display: flex; justify-content: space-between; align-items: center; }
+  .contact-item { display: flex; align-items: center; gap: 12px; }
+  .contact-icon { color: var(--accent); font-size: 1.2rem; }
+  .contact-label { font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .contact-value { font-size: .9rem; color: var(--text); }
+  .contact-value a { color: var(--text); text-decoration: none; transition: color .2s; }
+  .contact-value a:hover { color: var(--accent); }
+
   /* FOOTER */
-  footer { padding:80px 56px 40px; border-top:1px solid var(--border); }
-  .footer-top { display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:60px; border-bottom:1px solid var(--border); }
+  footer { padding:72px 56px 40px; border-top:1px solid var(--border); }
+  .footer-top { display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:56px; border-bottom:1px solid var(--border); }
   .footer-brand .logo { font-size:2.2rem; }
   .footer-tagline { font-size:.85rem; color:var(--muted); margin-top:12px; max-width:260px; line-height:1.65; }
   .footer-links { display:flex; gap:72px; }
@@ -226,64 +211,101 @@
   .social-link { width:34px;height:34px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-size:.75rem;transition:border-color .2s,color .2s; }
   .social-link:hover { border-color:var(--accent);color:var(--accent); }
 
+  /* LANGUAGE HIDDEN */
+  [data-en], [data-bg] { }
+  body.bg [data-en] { display: none !important; }
+  body.en [data-bg] { display: none !important; }
+
   @media(max-width:900px){
-    .hero{ grid-template-columns:1fr; }
+    .hero{ grid-template-columns:1fr; padding-top:33px; }
     .hero-image-panel{ height:50vh; }
     .hero-left{ padding:60px 24px 60px; }
     .split-section{ grid-template-columns:1fr; }
     .split-image{ height:360px; }
-    .programs-grid,.pricing-grid,.testimonials-grid{ grid-template-columns:1fr; }
-    nav{ padding:20px 24px; }
+    .programs-grid,.pricing-grid,.reviews-grid,.locations-grid{ grid-template-columns:1fr; }
+    nav{ padding:16px 24px; top:33px; }
     .nav-links{ display:none; }
-    .programs,.pricing,.testimonials,footer{ padding-left:24px;padding-right:24px; }
+    .programs,.pricing,.reviews,.locations,footer,.contact-bar{ padding-left:24px;padding-right:24px; }
     .price-card.featured{ transform:none; }
     .footer-top{ flex-direction:column; gap:40px; }
     .footer-links{ gap:40px; flex-wrap:wrap; }
+    .lang-bar{ padding:8px 24px; }
+    .contact-bar{ flex-direction:column; gap:20px; align-items:flex-start; }
   }
 </style>
 </head>
-<body>
+<body class="en">
 
 <div class="cursor" id="cursor"></div>
 
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
+  <button class="lang-btn" onclick="setLang('bg')" id="btn-bg">БГ</button>
+</div>
+
+<!-- NAV -->
 <nav>
-  <a href="#" class="logo">FORGE<span>.</span></a>
+  <a href="#" class="logo">
+    <div>
+      RADO<span> GYM</span>
+      <div class="logo-sub" data-en>Sofia's Hardcore Club</div>
+      <div class="logo-sub" data-bg>Хардкор Клуб София</div>
+    </div>
+  </a>
   <ul class="nav-links">
-    <li><a href="#programs">Programs</a></li>
-    <li><a href="#method">Method</a></li>
-    <li><a href="#stories">Stories</a></li>
-    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#programs" data-en>Training</a><a href="#programs" data-bg>Тренировки</a></li>
+    <li><a href="#why" data-en>Why Rado</a><a href="#why" data-bg>Защо Радо</a></li>
+    <li><a href="#locations" data-en>Locations</a><a href="#locations" data-bg>Локации</a></li>
+    <li><a href="#pricing" data-en>Pricing</a><a href="#pricing" data-bg>Цени</a></li>
   </ul>
-  <a href="#pricing" class="nav-cta">Start Free Trial</a>
+  <a href="#pricing" class="nav-cta" data-en>Join Now</a>
+  <a href="#pricing" class="nav-cta" data-bg>Запиши се</a>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-left">
-    <div class="hero-tag">Elite Training Platform</div>
+    <div class="hero-tag" data-en>Sofia's #1 Bodybuilding Club</div>
+    <div class="hero-tag" data-bg>Бодибилдинг Клуб №1 в София</div>
     <h1 class="hero-title">
-      PUSH<br>
-      <span class="outline">YOUR</span><br>
-      <span class="accent-word">LIMITS.</span>
+      <span data-en>IRON.<br><span class="outline">SWEAT.</span><br><span class="accent-word">RESULTS.</span></span>
+      <span data-bg>ЖЕЛЯЗО.<br><span class="outline">ПОТ.</span><br><span class="accent-word">РЕЗУЛТАТИ.</span></span>
     </h1>
-    <p class="hero-sub">Precision programming, real-time analytics, and expert coaching — engineered for athletes who refuse average.</p>
+    <p class="hero-sub" data-en>Since day one, Rado Gym has been Sofia's home of hardcore training. Heavy weights, serious equipment, professional coaches — at a price that makes sense.</p>
+    <p class="hero-sub" data-bg>От самото начало Радо Джим е домът на хардкор тренировките в София. Тежки тежести, сериозно оборудване, професионални треньори — на цена, която има смисъл.</p>
     <div class="hero-actions">
-      <a href="#programs" class="btn-primary">Explore Programs</a>
-      <a href="#method" class="btn-ghost">See the Method</a>
+      <a href="#pricing" class="btn-primary" data-en>Start Training</a>
+      <a href="#pricing" class="btn-primary" data-bg>Започни</a>
+      <a href="#locations" class="btn-ghost" data-en>Find Us</a>
+      <a href="#locations" class="btn-ghost" data-bg>Намери ни</a>
     </div>
     <div class="hero-stats">
-      <div><div class="stat-num">12K+</div><div class="stat-label">Athletes</div></div>
-      <div><div class="stat-num">98%</div><div class="stat-label">Goal Hit Rate</div></div>
-      <div><div class="stat-num">4.9★</div><div class="stat-label">Avg Rating</div></div>
+      <div>
+        <div class="stat-num">6 <span style="font-size:1.8rem">BGN</span></div>
+        <div class="stat-label" data-en>Per Visit</div>
+        <div class="stat-label" data-bg>На посещение</div>
+      </div>
+      <div>
+        <div class="stat-num">4.7★</div>
+        <div class="stat-label" data-en>Google Rating</div>
+        <div class="stat-label" data-bg>Google Оценка</div>
+      </div>
+      <div>
+        <div class="stat-num">2</div>
+        <div class="stat-label" data-en>Locations</div>
+        <div class="stat-label" data-bg>Локации</div>
+      </div>
     </div>
   </div>
   <div class="hero-image-panel">
-    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=85&auto=format&fit=crop" alt="Athlete training in gym" loading="eager" />
+    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=85&auto=format&fit=crop" alt="Rado Gym Training" loading="eager" />
     <div class="hero-img-badge">
       <div class="badge-dot"></div>
       <div>
-        <div class="badge-text">Live Sessions</div>
-        <div class="badge-num">3 Active</div>
+        <div class="badge-text" data-en>Open Today</div>
+        <div class="badge-text" data-bg>Отворено</div>
+        <div class="badge-num">07:30 — 22:30</div>
       </div>
     </div>
   </div>
@@ -292,22 +314,22 @@
 <!-- MARQUEE -->
 <div class="marquee-wrap">
   <div class="marquee-track">
-    <div class="marquee-item"><span class="dot"></span>Strength Training</div>
-    <div class="marquee-item"><span class="dot"></span>HIIT Cardio</div>
-    <div class="marquee-item"><span class="dot"></span>Olympic Lifting</div>
-    <div class="marquee-item"><span class="dot"></span>Mobility & Recovery</div>
-    <div class="marquee-item"><span class="dot"></span>Nutrition Planning</div>
-    <div class="marquee-item"><span class="dot"></span>Body Recomposition</div>
-    <div class="marquee-item"><span class="dot"></span>Endurance Protocols</div>
-    <div class="marquee-item"><span class="dot"></span>Performance Analytics</div>
-    <div class="marquee-item"><span class="dot"></span>Strength Training</div>
-    <div class="marquee-item"><span class="dot"></span>HIIT Cardio</div>
-    <div class="marquee-item"><span class="dot"></span>Olympic Lifting</div>
-    <div class="marquee-item"><span class="dot"></span>Mobility & Recovery</div>
-    <div class="marquee-item"><span class="dot"></span>Nutrition Planning</div>
-    <div class="marquee-item"><span class="dot"></span>Body Recomposition</div>
-    <div class="marquee-item"><span class="dot"></span>Endurance Protocols</div>
-    <div class="marquee-item"><span class="dot"></span>Performance Analytics</div>
+    <div class="marquee-item"><span class="dot"></span><span data-en>Bodybuilding</span><span data-bg>Бодибилдинг</span></div>
+    <div class="marquee-item"><span class="dot"></span><span data-en>Powerlifting</span><span data-bg>Пауърлифтинг</span></div>
+    <div class="marquee-item"><span class="dot"></span><span data-en>Personal Training</span><span data-bg>Личен Треньор</span></div>
+    <div class="marquee-item"><span class="dot"></span><span data-en>Heavy Weights</span><span data-bg>Тежки Тежести</span></div>
+    <div class="marquee-item"><span class="dot"></span><span data-en>Hardcore Gym</span><span data-bg>Хардкор Зала</span></div>
+    <div class="marquee-item"><span class="dot"></span><span data-en>Sofia</span><span data-bg>София</span></div>
+    <div class="marquee-item"><span class="dot"></span><span data-en>Professional Equipment</span><span data-bg>Проф. Оборудване</span></div>
+    <div class="marquee-item"><span class="dot"></span><span data-en>Strength Training</span><span data-bg>Силови Тренировки</span></div>
+    <div class="marquee-item"><span class="dot"></span><span data-en>Bodybuilding</span><span data-bg>Бодибилдинг</span></div>
+    <div class="marquee-item"><span class="dot"></span><span data-en>Powerlifting</span><span data-bg>Пауърлифтинг</span></div>
+    <div class="marquee-item"><span class="dot"></span><span data-en>Personal Training</span><span data-bg>Личен Треньор</span></div>
+    <div class="marquee-item"><span class="dot"></span><span data-en>Heavy Weights</span><span data-bg>Тежки Тежести</span></div>
+    <div class="marquee-item"><span class="dot"></span><span data-en>Hardcore Gym</span><span data-bg>Хардкор Зала</span></div>
+    <div class="marquee-item"><span class="dot"></span><span data-en>Sofia</span><span data-bg>София</span></div>
+    <div class="marquee-item"><span class="dot"></span><span data-en>Professional Equipment</span><span data-bg>Проф. Оборудване</span></div>
+    <div class="marquee-item"><span class="dot"></span><span data-en>Strength Training</span><span data-bg>Силови Тренировки</span></div>
   </div>
 </div>
 
@@ -315,104 +337,194 @@
 <section class="programs" id="programs">
   <div class="section-header">
     <div>
-      <div class="section-tag">Training Programs</div>
-      <h2 class="section-title">BUILT FOR<br>YOUR GOAL.</h2>
+      <div class="section-tag" data-en>What We Offer</div>
+      <div class="section-tag" data-bg>Какво Предлагаме</div>
+      <h2 class="section-title" data-en>TRAIN LIKE<br>YOU MEAN IT.</h2>
+      <h2 class="section-title" data-bg>ТРЕНИРАЙ<br>СЕРИОЗНО.</h2>
     </div>
   </div>
   <div class="programs-grid">
     <div class="program-card">
-      <img class="program-img" src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=800&q=80&auto=format&fit=crop" alt="Strength training" />
+      <img class="program-img" src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=800&q=80&auto=format&fit=crop" alt="Bodybuilding" />
       <div class="program-body">
         <div class="program-number">01</div>
-        <div class="program-name">Strength Foundation</div>
-        <p class="program-desc">Compound movements, progressive overload, and structured periodization to build a bulletproof base of functional strength.</p>
-        <div class="program-meta"><span class="meta-tag">12 Weeks</span><span class="meta-tag">Beginner</span></div>
+        <div class="program-name" data-en>Bodybuilding</div>
+        <div class="program-name" data-bg>Бодибилдинг</div>
+        <p class="program-desc" data-en>Full range of machines, free weights, cables and racks. Everything you need to build serious muscle mass under one roof.</p>
+        <p class="program-desc" data-bg>Пълна гама от машини, свободни тежести, кабели и стойки. Всичко необходимо за изграждане на сериозна мускулна маса под един покрив.</p>
+        <div class="program-meta">
+          <span class="meta-tag" data-en>All Levels</span><span class="meta-tag" data-bg>Всички Нива</span>
+          <span class="meta-tag" data-en>Daily Access</span><span class="meta-tag" data-bg>Дневен Достъп</span>
+        </div>
       </div>
     </div>
     <div class="program-card">
-      <img class="program-img" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80&auto=format&fit=crop" alt="Hypertrophy training" />
+      <img class="program-img" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80&auto=format&fit=crop" alt="Personal Training" />
       <div class="program-body">
         <div class="program-number">02</div>
-        <div class="program-name">Hypertrophy Protocol</div>
-        <p class="program-desc">Scientific muscle-building designed around mechanical tension, metabolic stress, and optimal volume for maximum hypertrophy.</p>
-        <div class="program-meta"><span class="meta-tag">16 Weeks</span><span class="meta-tag">Intermediate</span></div>
+        <div class="program-name" data-en>Personal Training</div>
+        <div class="program-name" data-bg>Личен Треньор</div>
+        <p class="program-desc" data-en>Work with Rado Gym's certified personal trainers and see results fast. Customized programs built around your goals and schedule.</p>
+        <p class="program-desc" data-bg>Работете с сертифицираните личните треньори на Радо Джим и виждайте резултати бързо. Персонализирани програми изградени около вашите цели.</p>
+        <div class="program-meta">
+          <span class="meta-tag" data-en>1-on-1</span><span class="meta-tag" data-bg>Индивидуално</span>
+          <span class="meta-tag" data-en>Certified Coaches</span><span class="meta-tag" data-bg>Сертифицирани</span>
+        </div>
       </div>
     </div>
     <div class="program-card">
-      <img class="program-img" src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=800&q=80&auto=format&fit=crop" alt="Elite performance" />
+      <img class="program-img" src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=800&q=80&auto=format&fit=crop" alt="Powerlifting" />
       <div class="program-body">
         <div class="program-number">03</div>
-        <div class="program-name">Elite Performance</div>
-        <p class="program-desc">Advanced periodization, sport-specific conditioning, and peak performance protocols used by competitive athletes worldwide.</p>
-        <div class="program-meta"><span class="meta-tag">20 Weeks</span><span class="meta-tag">Advanced</span></div>
+        <div class="program-name" data-en>Powerlifting</div>
+        <div class="program-name" data-bg>Пауърлифтинг</div>
+        <p class="program-desc" data-en>Dedicated racks, barbells and platforms for serious strength athletes. Pull heavy, squat deep, deadlift with pride.</p>
+        <p class="program-desc" data-bg>Специализирани стойки, щанги и платформи за сериозни силови атлети. Вдигайте тежко, клякайте дълбоко, дърпайте с гордост.</p>
+        <div class="program-meta">
+          <span class="meta-tag" data-en>Advanced</span><span class="meta-tag" data-bg>Напреднали</span>
+          <span class="meta-tag" data-en>Competitive</span><span class="meta-tag" data-bg>Състезателно</span>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SPLIT METHOD -->
-<section class="split-section" id="method">
+<!-- SPLIT WHY -->
+<section class="split-section" id="why">
   <div class="split-image">
-    <img src="https://images.unsplash.com/photo-1581009137042-c552e485697a?w=1000&q=85&auto=format&fit=crop&crop=center" alt="Athlete performing deadlift" />
-    <div class="split-image-label">4×</div>
+    <img src="https://images.unsplash.com/photo-1581009137042-c552e485697a?w=1000&q=85&auto=format&fit=crop&crop=center" alt="Heavy lifting at Rado Gym" />
+    <div class="split-image-label">№1</div>
   </div>
   <div class="split-content">
-    <div class="section-tag">The Forge Method</div>
-    <h2 class="section-title">WHY IT<br>WORKS.</h2>
+    <div class="section-tag" data-en>Why Rado Gym</div>
+    <div class="section-tag" data-bg>Защо Радо Джим</div>
+    <h2 class="section-title" data-en>REAL IRON.<br>REAL RESULTS.</h2>
+    <h2 class="section-title" data-bg>ИСТИНСКО<br>ЖЕЛЯЗО.</h2>
     <div class="feature-list">
       <div class="feature-item">
-        <div class="feature-icon">⚡</div>
-        <div><div class="feature-name">Adaptive Programming</div><p class="feature-desc">Your plan evolves weekly based on performance data, recovery metrics, and real-world feedback. No two athletes follow the same path.</p></div>
+        <div class="feature-icon">💪</div>
+        <div>
+          <div class="feature-name" data-en>Best Equipment in Sofia</div>
+          <div class="feature-name" data-bg>Най-добро оборудване</div>
+          <p class="feature-desc" data-en>Enough equipment for everyone — even at peak hours you won't wait. Heavy dumbbells, multiple racks, full cable systems.</p>
+          <p class="feature-desc" data-bg>Достатъчно оборудване за всички — дори в пиков час няма да чакате. Тежки дъмбели, множество стойки, пълни кабелни системи.</p>
+        </div>
       </div>
       <div class="feature-item">
-        <div class="feature-icon">📊</div>
-        <div><div class="feature-name">Real-Time Analytics</div><p class="feature-desc">Track volume, intensity, and readiness scores. Visualize your progress and make data-driven decisions about training load.</p></div>
+        <div class="feature-icon">💰</div>
+        <div>
+          <div class="feature-name" data-en>Unbeatable Price</div>
+          <div class="feature-name" data-bg>Неподбиваема цена</div>
+          <p class="feature-desc" data-en>At 6 BGN per visit, Rado Gym offers 6× more value than nearby competitors charging 35 BGN for a single session.</p>
+          <p class="feature-desc" data-bg>На 6 лева на посещение, Радо Джим предлага 6 пъти повече стойност от конкурентите наблизо, таксуващи 35 лева.</p>
+        </div>
       </div>
       <div class="feature-item">
-        <div class="feature-icon">🎯</div>
-        <div><div class="feature-name">Expert Coaching</div><p class="feature-desc">Direct access to certified coaches who review your form, adjust your program, and keep you accountable every step of the way.</p></div>
+        <div class="feature-icon">🏆</div>
+        <div>
+          <div class="feature-name" data-en>Pro Coaches</div>
+          <div class="feature-name" data-bg>Про Треньори</div>
+          <p class="feature-desc" data-en>Super-professional trainers that deliver fast, real results. Work with a coach and see the difference in weeks, not months.</p>
+          <p class="feature-desc" data-bg>Супер-професионални треньори, които постигат бързи, реални резултати. Работете с треньор и усетете разликата за седмици.</p>
+        </div>
       </div>
       <div class="feature-item">
-        <div class="feature-icon">🔄</div>
-        <div><div class="feature-name">Recovery Optimization</div><p class="feature-desc">Structured deload weeks, sleep protocols, and mobility work built into every program to keep you at your peak.</p></div>
+        <div class="feature-icon">🔥</div>
+        <div>
+          <div class="feature-name" data-en>Hardcore Atmosphere</div>
+          <div class="feature-name" data-bg>Хардкор Атмосфера</div>
+          <p class="feature-desc" data-en>Iron and protein shakes. A classic, serious gym where people come to work — not to take selfies. Old school, the right way.</p>
+          <p class="feature-desc" data-bg>Желязо и протеинови шейкове. Класическа, сериозна зала където хората идват да работят — не да правят селфита.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- TESTIMONIALS -->
-<section class="testimonials" id="stories">
-  <div class="section-tag">Athlete Stories</div>
-  <h2 class="section-title">REAL PEOPLE.<br>REAL RESULTS.</h2>
-  <div class="testimonials-grid">
-    <div class="testimonial-card">
-      <img src="https://images.unsplash.com/photo-1549476464-37392f717541?w=700&q=80&auto=format&fit=crop&crop=center" alt="Marcus T" />
-      <div class="testimonial-overlay"></div>
-      <div class="testimonial-content">
-        <div class="t-accent-bar"></div>
-        <p class="t-quote">"Gained 18 lbs of muscle in 5 months. The adaptive programming is next level — nothing else comes close."</p>
-        <div class="t-name">Marcus T.</div>
-        <div class="t-sub">Hypertrophy Program · 5 Months</div>
+<!-- LOCATIONS -->
+<section class="locations" id="locations">
+  <div class="section-tag" data-en>Find Us</div>
+  <div class="section-tag" data-bg>Намери ни</div>
+  <h2 class="section-title" data-en>TWO LOCATIONS<br>IN SOFIA.</h2>
+  <h2 class="section-title" data-bg>ДВЕ ЛОКАЦИИ<br>В СОФИЯ.</h2>
+  <div class="locations-grid">
+    <div class="location-card">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80&auto=format&fit=crop" alt="Tsaribrodska location" />
+      <div class="location-body">
+        <div class="location-name" data-en>Tsaribrodska</div>
+        <div class="location-name" data-bg>Царибродска</div>
+        <div class="location-detail"><span class="icon">📍</span><span data-en>ul. Tsaribrodska 136–142, Sofia 1309</span><span data-bg>ул. Царибродска 136–142, София 1309</span></div>
+        <div class="location-detail"><span class="icon">📞</span><span><a href="tel:+359878333894">+359 87 833 3894</a></span></div>
+        <div class="location-detail"><span class="icon">✉️</span><span><a href="mailto:vetty.gospodinova82@gmail.com">vetty.gospodinova82@gmail.com</a></span></div>
+        <div class="location-hours">
+          <div class="hours-row"><span class="hours-day" data-en>Mon – Fri</span><span class="hours-day" data-bg>Пон – Пет</span><span class="hours-time">07:30 – 22:30</span></div>
+          <div class="hours-row"><span class="hours-day" data-en>Saturday</span><span class="hours-day" data-bg>Събота</span><span class="hours-time">09:30 – 21:00</span></div>
+          <div class="hours-row"><span class="hours-day" data-en>Sunday</span><span class="hours-day" data-bg>Неделя</span><span class="hours-time">10:00 – 20:00</span></div>
+        </div>
       </div>
     </div>
-    <div class="testimonial-card">
-      <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700&q=80&auto=format&fit=crop&crop=top" alt="Leila R" />
-      <div class="testimonial-overlay"></div>
-      <div class="testimonial-content">
-        <div class="t-accent-bar"></div>
-        <p class="t-quote">"Competed in my first powerlifting meet after 12 weeks. I had zero experience before Forge."</p>
-        <div class="t-name">Leila R.</div>
-        <div class="t-sub">Strength Foundation · 12 Weeks</div>
+    <div class="location-card">
+      <img src="https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?w=800&q=80&auto=format&fit=crop" alt="Dimitar Petkov location" />
+      <div class="location-body">
+        <div class="location-name" data-en>Lyulin</div>
+        <div class="location-name" data-bg>Люлин</div>
+        <div class="location-detail"><span class="icon">📍</span><span data-en>ul. Dimitar Petkov 111–113, Sofia 1309</span><span data-bg>ул. Димитър Петков 111–113, София 1309</span></div>
+        <div class="location-detail"><span class="icon">📞</span><span><a href="tel:+359878333894">+359 87 833 3894</a></span></div>
+        <div class="location-detail"><span class="icon">✉️</span><span><a href="mailto:vetty.gospodinova82@gmail.com">vetty.gospodinova82@gmail.com</a></span></div>
+        <div class="location-hours">
+          <div class="hours-row"><span class="hours-day" data-en>Mon – Fri</span><span class="hours-day" data-bg>Пон – Пет</span><span class="hours-time">07:30 – 22:30</span></div>
+          <div class="hours-row"><span class="hours-day" data-en>Saturday</span><span class="hours-day" data-bg>Събота</span><span class="hours-time">09:30 – 21:00</span></div>
+          <div class="hours-row"><span class="hours-day" data-en>Sunday</span><span class="hours-day" data-bg>Неделя</span><span class="hours-time">10:00 – 20:00</span></div>
+        </div>
       </div>
     </div>
-    <div class="testimonial-card">
-      <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=700&q=80&auto=format&fit=crop&crop=center" alt="Jordan K" />
-      <div class="testimonial-overlay"></div>
-      <div class="testimonial-content">
-        <div class="t-accent-bar"></div>
-        <p class="t-quote">"Lost 22 lbs while hitting PRs every single week. The nutrition and recovery protocols are elite."</p>
-        <div class="t-name">Jordan K.</div>
-        <div class="t-sub">Elite Performance · 20 Weeks</div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="section-tag" data-en>Real Reviews</div>
+  <div class="section-tag" data-bg>Реални Отзиви</div>
+  <h2 class="section-title" data-en>WHAT MEMBERS<br>SAY.</h2>
+  <h2 class="section-title" data-bg>КАКВО КАЗВАТ<br>ЧЛЕНОВЕТЕ.</h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <img src="https://images.unsplash.com/photo-1549476464-37392f717541?w=700&q=80&auto=format&fit=crop" alt="Review" />
+      <div class="review-overlay"></div>
+      <div class="review-content">
+        <div class="r-accent-bar"></div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote" data-en>"The best gym in Sofia. Enough equipment for everyone, cheaper than anyone nearby, and the trainers are super-professional."</p>
+        <p class="review-quote" data-bg>„Най-добрата зала в София. Достатъчно оборудване за всички, по-евтино от всички наблизо, а треньорите са супер-професионални."</p>
+        <div class="review-name">Анастасия</div>
+        <div class="review-sub" data-en>Google Review · ★★★★★</div>
+        <div class="review-sub" data-bg>Google Отзив · ★★★★★</div>
+      </div>
+    </div>
+    <div class="review-card">
+      <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700&q=80&auto=format&fit=crop" alt="Review" />
+      <div class="review-overlay"></div>
+      <div class="review-content">
+        <div class="r-accent-bar"></div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote" data-en>"Decent gym with heavy weights, racks and pull machines. Perfect for a serious lifter — only 7 BGN too. Best value in the city."</p>
+        <p class="review-quote" data-bg>„Добра зала с тежки тежести, стойки и машини за гръб. Перфектно за сериозен атлет — само 7 лева. Най-добра стойност в града."</p>
+        <div class="review-name">Snakeorb</div>
+        <div class="review-sub" data-en>Google Review · ★★★★☆</div>
+        <div class="review-sub" data-bg>Google Отзив · ★★★★☆</div>
+      </div>
+    </div>
+    <div class="review-card">
+      <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=700&q=80&auto=format&fit=crop" alt="Review" />
+      <div class="review-overlay"></div>
+      <div class="review-content">
+        <div class="r-accent-bar"></div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote" data-en>"Iron and protein shakes. You don't need more. Best hardcore gym in Sofia — the real deal."</p>
+        <p class="review-quote" data-bg>„Желязо и протеинови шейкове. Повече не ти трябва. Най-добрата хардкор зала в София — истинското нещо."</p>
+        <div class="review-name">DS24</div>
+        <div class="review-sub" data-en>Google Review · ★★★★★</div>
+        <div class="review-sub" data-bg>Google Отзив · ★★★★★</div>
       </div>
     </div>
   </div>
@@ -420,48 +532,117 @@
 
 <!-- PRICING -->
 <section class="pricing" id="pricing">
-  <div class="section-tag">Membership</div>
-  <h2 class="section-title">INVEST IN<br>YOURSELF.</h2>
+  <div class="section-tag" data-en>Membership & Pricing</div>
+  <div class="section-tag" data-bg>Членство и Цени</div>
+  <h2 class="section-title" data-en>AFFORDABLE.<br>NO EXCUSES.</h2>
+  <h2 class="section-title" data-bg>ДОСТЪПНО.<br>БЕЗ ИЗВИНЕНИЯ.</h2>
   <div class="pricing-grid">
     <div class="price-card">
-      <div class="price-badge">Starter</div>
-      <div class="price-name">Foundation</div>
-      <div class="price-amount">$29</div>
-      <div class="price-period">per month, billed annually</div>
+      <div class="price-badge" data-en>Drop-In</div>
+      <div class="price-badge" data-bg>Единично</div>
+      <div class="price-name" data-en>Single Visit</div>
+      <div class="price-name" data-bg>Едно посещение</div>
+      <div class="price-amount">€3</div>
+      <div class="price-bgn">≈ 6 лв. (BGN)</div>
+      <div class="price-period" data-en>per visit, no commitment</div>
+      <div class="price-period" data-bg>на посещение, без ангажимент</div>
       <ul class="price-features">
-        <li>3 Training Programs</li><li>Basic Analytics Dashboard</li><li>Community Access</li><li>Progress Tracking</li><li>Mobile App</li>
+        <li data-en>Full gym access</li><li data-bg>Пълен достъп до залата</li>
+        <li data-en>All equipment included</li><li data-bg>Всичко оборудване включено</li>
+        <li data-en>No contract</li><li data-bg>Без договор</li>
+        <li data-en>Pay at the door</li><li data-bg>Плащане на вратата</li>
       </ul>
-      <a href="#" class="price-btn">Get Started</a>
+      <a href="#locations" class="price-btn" data-en>Visit Us</a>
+      <a href="#locations" class="price-btn" data-bg>Посети ни</a>
     </div>
     <div class="price-card featured">
-      <div class="price-badge">Most Popular</div>
-      <div class="price-name">Athlete</div>
-      <div class="price-amount">$59</div>
-      <div class="price-period">per month, billed annually</div>
+      <div class="price-badge" data-en>Best Value</div>
+      <div class="price-badge" data-bg>Най-добра стойност</div>
+      <div class="price-name" data-en>Monthly Pass</div>
+      <div class="price-name" data-bg>Месечна карта</div>
+      <div class="price-amount">€23</div>
+      <div class="price-bgn">≈ 45 лв. (BGN)</div>
+      <div class="price-period" data-en>per month, unlimited access</div>
+      <div class="price-period" data-bg>на месец, неограничен достъп</div>
       <ul class="price-features">
-        <li>Unlimited Programs</li><li>Advanced Analytics</li><li>2× Monthly Coach Calls</li><li>Nutrition Planning</li><li>Priority Support</li><li>Form Check Videos</li>
+        <li data-en>Unlimited gym access</li><li data-bg>Неограничен достъп</li>
+        <li data-en>All equipment included</li><li data-bg>Всичко оборудване включено</li>
+        <li data-en>Both locations</li><li data-bg>И двете локации</li>
+        <li data-en>Cancel anytime</li><li data-bg>Анулирай по всяко време</li>
+        <li data-en>Member discounts</li><li data-bg>Членски отстъпки</li>
       </ul>
-      <a href="#" class="price-btn">Start Free Trial</a>
+      <a href="tel:+359878333894" class="price-btn" data-en>Call to Join</a>
+      <a href="tel:+359878333894" class="price-btn" data-bg>Обади се</a>
     </div>
     <div class="price-card">
-      <div class="price-badge">Pro</div>
-      <div class="price-name">Elite</div>
-      <div class="price-amount">$99</div>
-      <div class="price-period">per month, billed annually</div>
+      <div class="price-badge" data-en>Personal</div>
+      <div class="price-badge" data-bg>Персонално</div>
+      <div class="price-name" data-en>With a Coach</div>
+      <div class="price-name" data-bg>С Треньор</div>
+      <div class="price-amount">€51</div>
+      <div class="price-bgn">≈ 100 лв. (BGN)</div>
+      <div class="price-period" data-en>per month, 8 sessions</div>
+      <div class="price-period" data-bg>на месец, 8 сесии</div>
       <ul class="price-features">
-        <li>Everything in Athlete</li><li>Weekly Coach Sessions</li><li>Fully Custom Program</li><li>Bloodwork Analysis</li><li>24/7 Coach Messaging</li><li>Supplement Protocols</li>
+        <li data-en>Monthly membership included</li><li data-bg>Месечна карта включена</li>
+        <li data-en>8 personal training sessions</li><li data-bg>8 сесии с личен треньор</li>
+        <li data-en>Custom program</li><li data-bg>Персонализирана програма</li>
+        <li data-en>Nutrition guidance</li><li data-bg>Хранителни насоки</li>
+        <li data-en>Progress tracking</li><li data-bg>Проследяване на напредъка</li>
       </ul>
-      <a href="#" class="price-btn">Apply Now</a>
+      <a href="tel:+359878333894" class="price-btn" data-en>Call to Book</a>
+      <a href="tel:+359878333894" class="price-btn" data-bg>Резервирай</a>
     </div>
   </div>
 </section>
 
 <!-- CTA BANNER -->
 <div class="cta-banner">
-  <img class="cta-banner-img" src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=1600&q=80&auto=format&fit=crop" alt="Training banner" />
+  <img class="cta-banner-img" src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=1600&q=80&auto=format&fit=crop" alt="Rado Gym" />
   <div class="cta-banner-content">
-    <h2>READY TO<br>GET <span>FORGED?</span></h2>
-    <a href="#pricing" class="btn-primary">Start Your Free 14-Day Trial</a>
+    <h2 data-en>READY TO<br><span>TRAIN HARD?</span></h2>
+    <h2 data-bg>ГОТОВ ЛИ СИ<br><span>ДА ТРЕНИРАШ?</span></h2>
+    <p class="cta-sub" data-en>Visit us at either Sofia location. First visit from just 6 BGN.</p>
+    <p class="cta-sub" data-bg>Посети ни на която и да е локация в София. Първо посещение от само 6 лв.</p>
+    <a href="tel:+359878333894" class="btn-primary" data-en>Call +359 87 833 3894</a>
+    <a href="tel:+359878333894" class="btn-primary" data-bg>Обади се +359 87 833 3894</a>
+  </div>
+</div>
+
+<!-- CONTACT BAR -->
+<div class="contact-bar">
+  <div class="contact-item">
+    <span class="contact-icon">📞</span>
+    <div>
+      <div class="contact-label" data-en>Phone</div>
+      <div class="contact-label" data-bg>Телефон</div>
+      <div class="contact-value"><a href="tel:+359878333894">+359 87 833 3894</a></div>
+    </div>
+  </div>
+  <div class="contact-item">
+    <span class="contact-icon">✉️</span>
+    <div>
+      <div class="contact-label" data-en>Email</div>
+      <div class="contact-label" data-bg>Имейл</div>
+      <div class="contact-value"><a href="mailto:vetty.gospodinova82@gmail.com">vetty.gospodinova82@gmail.com</a></div>
+    </div>
+  </div>
+  <div class="contact-item">
+    <span class="contact-icon">📍</span>
+    <div>
+      <div class="contact-label" data-en>Main Location</div>
+      <div class="contact-label" data-bg>Основна локация</div>
+      <div class="contact-value" data-en>ul. Tsaribrodska 136–142, Sofia</div>
+      <div class="contact-value" data-bg>ул. Царибродска 136–142, София</div>
+    </div>
+  </div>
+  <div class="contact-item">
+    <span class="contact-icon">🕐</span>
+    <div>
+      <div class="contact-label" data-en>Hours Today</div>
+      <div class="contact-label" data-bg>Днес</div>
+      <div class="contact-value">07:30 – 22:30</div>
+    </div>
   </div>
 </div>
 
@@ -469,34 +650,71 @@
 <footer>
   <div class="footer-top">
     <div class="footer-brand">
-      <a href="#" class="logo">FORGE<span style="color:var(--accent)">.</span></a>
-      <p class="footer-tagline">Training systems for athletes who understand that excellence is a daily practice.</p>
+      <a href="#" class="logo">RADO<span> GYM</span></a>
+      <p class="footer-tagline" data-en>Sofia's home of hardcore bodybuilding and strength training since day one.</p>
+      <p class="footer-tagline" data-bg>Домът на хардкор бодибилдинга и силовите тренировки в София.</p>
     </div>
     <div class="footer-links">
-      <div class="footer-col"><h4>Programs</h4><ul><li><a href="#">Strength</a></li><li><a href="#">Hypertrophy</a></li><li><a href="#">Performance</a></li><li><a href="#">Cardio</a></li></ul></div>
-      <div class="footer-col"><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Coaches</a></li><li><a href="#">Blog</a></li><li><a href="#">Careers</a></li></ul></div>
-      <div class="footer-col"><h4>Support</h4><ul><li><a href="#">Help Center</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+      <div class="footer-col">
+        <h4 data-en>Training</h4>
+        <h4 data-bg>Тренировки</h4>
+        <ul>
+          <li><a href="#programs" data-en>Bodybuilding</a><a href="#programs" data-bg>Бодибилдинг</a></li>
+          <li><a href="#programs" data-en>Personal Training</a><a href="#programs" data-bg>Личен Треньор</a></li>
+          <li><a href="#programs" data-en>Powerlifting</a><a href="#programs" data-bg>Пауърлифтинг</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en>Visit</h4>
+        <h4 data-bg>Посети</h4>
+        <ul>
+          <li><a href="#locations" data-en>Tsaribrodska</a><a href="#locations" data-bg>Царибродска</a></li>
+          <li><a href="#locations" data-en>Lyulin</a><a href="#locations" data-bg>Люлин</a></li>
+          <li><a href="#pricing" data-en>Pricing</a><a href="#pricing" data-bg>Цени</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en>Contact</h4>
+        <h4 data-bg>Контакт</h4>
+        <ul>
+          <li><a href="tel:+359878333894">+359 87 833 3894</a></li>
+          <li><a href="mailto:vetty.gospodinova82@gmail.com">vetty.gospodinova82@gmail.com</a></li>
+          <li><a href="https://www.facebook.com/RADOGYMfitness/" target="_blank">Facebook</a></li>
+        </ul>
+      </div>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 Forge Training. All rights reserved.</span>
+    <span data-en>© 2026 Rado Gym Sofia. All rights reserved.</span>
+    <span data-bg>© 2026 Радо Джим София. Всички права запазени.</span>
     <div class="footer-socials">
-      <a href="#" class="social-link">ig</a><a href="#" class="social-link">tw</a><a href="#" class="social-link">yt</a><a href="#" class="social-link">tk</a>
+      <a href="https://www.facebook.com/RADOGYMfitness/" target="_blank" class="social-link">fb</a>
+      <a href="tel:+359878333894" class="social-link">☎</a>
     </div>
   </div>
 </footer>
 
 <script>
+  // Cursor
   const cursor = document.getElementById('cursor');
   document.addEventListener('mousemove', e => {
     cursor.style.left = e.clientX + 'px';
     cursor.style.top = e.clientY + 'px';
   });
-  document.querySelectorAll('a, button, .program-card, .testimonial-card').forEach(el => {
+  document.querySelectorAll('a, button, .program-card, .review-card, .location-card').forEach(el => {
     el.addEventListener('mouseenter', () => cursor.classList.add('expand'));
     el.addEventListener('mouseleave', () => cursor.classList.remove('expand'));
   });
 
+  // Language switcher
+  function setLang(lang) {
+    document.body.className = lang;
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-bg').classList.toggle('active', lang === 'bg');
+    document.documentElement.lang = lang === 'bg' ? 'bg' : 'en';
+  }
+
+  // Scroll reveal
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if(entry.isIntersecting){
@@ -506,7 +724,7 @@
     });
   }, { threshold: 0.08 });
 
-  document.querySelectorAll('.program-card, .feature-item, .price-card, .testimonial-card').forEach((el, i) => {
+  document.querySelectorAll('.program-card, .feature-item, .price-card, .review-card, .location-card').forEach((el, i) => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(36px)';
     el.style.transition = `opacity 0.65s ${i * 0.08}s ease, transform 0.65s ${i * 0.08}s ease`;
